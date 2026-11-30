@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Білім ағашы — Мен, мен едім</title>
+<style>
+:root{--brown:#58351f;--gold:#d6ad62;--cream:#fff6df;--green:#315b3b;--red:#8d3428}
+*{box-sizing:border-box}body{margin:0;padding:16px;font-family:Arial,sans-serif;color:#392718;background:linear-gradient(135deg,#5a3522,#a66c3b 55%,#47301f)}
+.wrap{max-width:1250px;margin:auto;background:#fff8e9;border:8px double var(--gold);border-radius:20px;padding:22px;box-shadow:0 12px 40px #20130888}
+header{text-align:center;border-bottom:3px solid var(--gold);padding-bottom:14px}
+.kicker{letter-spacing:4px;color:#94602e;font-weight:bold}h1{font-family:Georgia,serif;color:#733b23;font-size:clamp(25px,4vw,42px);margin:9px 0}
+.subtitle{font-size:18px;color:#65452c}.orn{color:#b17b36;letter-spacing:8px;font-size:22px;margin-top:10px}
+.toolbar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:17px 0}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:bold;font-size:15px}
+.primary{background:#873a29;color:#fff}.gold{background:#d6b36e;color:#422b17}.green{background:#376746;color:white}
+.layout{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.panel{background:#fffdf6;border:2px solid #cba15c;border-radius:15px;padding:15px}
+h2{font-family:Georgia,serif;color:#713b24;text-align:center;margin:4px 0 12px}
+.treebox{background:linear-gradient(#d9eddf,#f7e8c7);border-radius:13px;overflow:hidden;border:1px solid #b38b4c}
+.treebox svg{width:100%;height:auto;display:block}
+.branch-label{font-size:13px;font-weight:bold;fill:#3d2a19}
+.student{cursor:pointer;fill:#fff4d7;stroke:#a36e34;stroke-width:1.4}
+.student-text{font-size:11px;font-weight:bold;fill:#432c1b;pointer-events:none}
+.student.selected{fill:#f5ca70;stroke:#7b321f;stroke-width:3}
+.hint{text-align:center;font-size:13px;color:#705538;margin:8px}
+.namebar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:9px}
+.pill{background:#f2e2c3;border:1px solid #c8a36a;border-radius:18px;padding:6px 9px;font-size:12px}
+.question{padding:12px;margin:10px 0;background:#f8efd9;border-left:5px solid #b47b36;border-radius:8px}
+.question p{font-weight:bold;margin:0 0 8px}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;background:#fff;border:1px solid #d4bd91;color:#392718}
+.opt.chosen{background:#dcebdc;border-color:#56835c}.opt.correct{background:#d9edda;border-color:#367746}.opt.wrong{background:#f4d9d3;border-color:#a64437}
+.scoreline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#e8f0df;padding:10px;border-radius:9px;font-weight:bold}
+.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feedback-card{padding:12px;border:2px solid #9ab58b;border-radius:12px;background:#f1f7e9}
+.feedback-card:nth-child(2){border-color:#d5b477;background:#fff5df}
+textarea,input,select{width:100%;padding:10px;border:1px solid #c6a875;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:76px;resize:vertical}
+.results{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.results th,.results td{border:1px solid #cdb78c;padding:7px;text-align:left}.results th{background:#ead8b4}
+.small{font-size:12px;color:#745a3a}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.wrap{padding:12px}.feedback-grid{grid-template-columns:1fr}}
+@media print{body{background:white;padding:0}.wrap{box-shadow:none;border:2px solid #a77b3d}.toolbar,.no-print{display:none!important}.layout{grid-template-columns:1fr 1fr}.panel{break-inside:avoid}}
+</style></head>
+<body><div class="wrap">
+<header><div class="kicker">❖ ҚАЗАҚ ӘДЕБИЕТІ • 9-СЫНЫП ❖</div>
+<h1>«МЕН, МЕН ЕДІМ, МЕН ЕДІМ»</h1>
+<div class="subtitle">Көркемдік ерекшелік • Білім ағашы • Бағалау және кері байланыс</div>
+<div class="orn">✥ ━ ❖ ━ ✥ ━ ❖ ━ ✥</div></header>
+<div class="toolbar no-print">
+<button class="primary" onclick="window.print()">📄 PDF ретінде сақтау</button>
+<button class="gold" onclick="resetCurrent()">↻ Таңдалған оқушыны тазалау</button>
+<button class="green" onclick="downloadResults()">⬇ Нәтижені CSV жүктеу</button>
+</div>
+<div class="layout">
+<section class="panel">
+<h2>🌳 БІЛІМ АҒАШЫ</h2>
+<div class="treebox">
+<svg id="tree" viewBox="0 0 600 490" role="img" aria-label="Оқушылар есімдері жазылған білім ағашы">
+<defs><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#7ea56b"/><stop offset="1" stop-color="#3d7148"/></linearGradient></defs>
+<rect width="600" height="490" fill="#e5f0df"/>
+<path d="M0 410 Q130 370 260 410 T600 400 V490 H0Z" fill="#b5c58d"/>
+<path d="M278 445 Q290 330 275 235 Q255 160 200 112 M285 320 Q350 230 400 175 M278 270 Q220 220 145 205 M290 360 Q380 320 465 300" fill="none" stroke="#80502b" stroke-width="27" stroke-linecap="round"/>
+<path d="M278 445 Q290 330 275 235 Q255 160 200 112 M285 320 Q350 230 400 175 M278 270 Q220 220 145 205 M290 360 Q380 320 465 300" fill="none" stroke="#b27a3e" stroke-width="12" stroke-linecap="round"/>
+<g fill="url(#leaf)" stroke="#315c3b" stroke-width="2">
+<circle cx="170" cy="110" r="83"/><circle cx="270" cy="85" r="85"/><circle cx="390" cy="105" r="85"/><circle cx="465" cy="190" r="75"/><circle cx="145" cy="220" r="75"/><circle cx="270" cy="205" r="90"/><circle cx="365" cy="235" r="85"/><circle cx="225" cy="300" r="70"/><circle cx="450" cy="315" r="68"/>
+</g>
+<g id="labels"></g>
+<text x="300" y="475" text-anchor="middle" font-size="17" font-weight="bold" fill="#624022">Білім тамыры тереңге жайылсын!</text>
+</svg></div>
+<div class="hint">Ағаш бұтағындағы өз есіміңізді басып, тестті орындаңыз.</div>
+<div class="namebar" id="namebar"></div>
+<div class="small">Оқушы таңдалғанда аты-жөні тест пен кері байланысқа тіркеледі.</div>
+</section>
+<section class="panel">
+<h2>✦ 1-БӨЛІМ. БІЛІМДІ ТЕКСЕРУ</h2>
+<div class="scoreline"><span id="activeName">Оқушы: таңдалмады</span><span>Ұпай: <b id="score">0</b> / 5</span></div>
+<div id="quiz"></div>
+<div class="small">Әр дұрыс жауап – 1 ұпай. Барлығы 5 тест сұрағы.</div>
+<h2 style="margin-top:18px">✦ 2-БӨЛІМ. КЕРІ БАЙЛАНЫС</h2>
+<div class="feedback-grid">
+<div class="feedback-card"><b>✓ Түсіндім</b><p class="small">Сабақта түсінгенім:</p><textarea id="understood" placeholder="Өз пікіріңізді жазыңыз..."></textarea></div>
+<div class="feedback-card"><b>✎ Түсінгім келеді</b><p class="small">Әлі де білгім келетіні:</p><textarea id="learn" placeholder="Сұрағыңызды немесе пікіріңізді жазыңыз..."></textarea></div>
+</div>
+<p><label><b>Оқушының қосымша пікірі:</b></label><textarea id="comment" placeholder="Сабақ туралы ойыңызды жазыңыз..."></textarea></p>
+<button class="primary no-print" onclick="saveFeedback()">Кері байланысты сақтау</button>
+<div id="saved" class="small" aria-live="polite"></div>
+</section></div>
+<section class="panel" style="margin-top:16px">
+<h2>🏆 СЫНЫПТЫҚ БАҒАЛАУ ТАҚТАСЫ</h2>
+<div class="small">Нәтижелер осы құрылғыдағы кестеде көрсетіледі. Басқа телефондардан түскен жауаптарды ортақ онлайн тақтаға жинау үшін HTML файлын интернетке орналастырып, дерекқор/форма қызметін қосу қажет.</div>
+<table class="results"><thead><tr><th>№</th><th>Оқушының аты-жөні</th><th>Ұпай / 5</th><th>Түсіндім</th><th>Түсінгім келеді</th><th>Пікір</th></tr></thead><tbody id="resultRows"><tr><td colspan="6">Әзірге жауап жоқ</td></tr></tbody></table>
+</section>
+<div class="orn" style="text-align:center">❖ ӘДЕБИЕТ – ҰЛТТЫҢ РУХАНИ ҚАЗЫНАСЫ ❖</div>
+</div>
+<script>
+const students=["Аружан","Даулет","Қайсар","Данияр","Әлихан","Нұрсұлтан","Салтанат","Сымбат","Айзере","Ақбөбек","Құбай Гаухар","Сағынбай Гаухар","МУСЛИМ","ДИАС","БАҚЫТБЕК","ҚУАНЫШБЕК","АЗИЗА","МАУЛЕН","АЗАМАТ","НҰРАЛЫ"];
+const questions=[
+{q:"«Мен, мен едім, мен едім» өлеңіндегі қайталау қандай көркемдік тәсіл?",a:["Эпифора","Анафора","Теңеу","Кейіптеу"],c:1,why:"«Мен» сөзінің тармақ басында қайталануы – анафора."},
+{q:"Метафораның көркем мәтіндегі негізгі қызметі қандай?",a:["Затты не құбылысты ауыспалы мағынада бейнелеу","Дыбыстарды қайталау","Сөздердің орын тәртібін өзгерту","Сөйлем соңында бір сөзді қайталау"],c:0,why:"Метафора затты не құбылысты ауыспалы мағынада бейнелеп, ойды әсерлі жеткізеді."},
+{q:"Өлеңдегі «мен» тұлғасының қайталануы автор стиліне қалай әсер етеді?",a:["Өлеңнің үнін әлсіретеді","Күрескерлік рух пен өр мінезді күшейтеді","Тек оқиғаның уақытын білдіреді","Ұйқасты жояды"],c:1,why:"Қайталау лирикалық кейіпкердің жігерін, қайсар үнін айқындайды."},
+{q:"Өлеңде қолданылған риторикалық лептің негізгі қызметі қандай?",a:["Оқырманға әсер етіп, сезімді күшейту","Оқиға орнын дәл көрсету","Кейіпкердің жасын айту","Тарихи деректі тізу"],c:0,why:"Риторикалық леп эмоциялық әсерді күшейтеді."},
+{q:"Автор стиліне баға беруде қай тұжырым орынды?",a:["Көркемдік тәсілдер кездейсоқ алынған","Қайталау, бейнелі сөздер мен пафос азаттық рухын танытады","Өлеңде авторлық үн жоқ","Тек сыртқы оқиға баяндалады"],c:1,why:"Көркемдік тәсілдер ақынның азаматтық үнін, азаттық идеясын танытады."}
+];
+let current=null,answers={},scores={},feedback={};
+const $=id=>document.getElementById(id);
+function renderTree(){
+ const g=$("labels");let positions=[];
+ for(let i=0;i<20;i++){let col=i%5,row=Math.floor(i/5);positions.push({x:62+col*119,y:65+row*88});}
+ g.innerHTML=students.map((n,i)=>{let p=positions[i];return `<g class="branch" data-i="${i}" tabindex="0" role="button" aria-label="${n}" onclick="selectStudent(${i})"><rect class="student" x="${p.x-49}" y="${p.y-15}" width="98" height="29" rx="14"/><text class="student-text" x="${p.x}" y="${p.y+4}" text-anchor="middle">${n}</text></g>`}).join("");
+ $("namebar").innerHTML=students.map((n,i)=>`<button class="pill" onclick="selectStudent(${i})">${n}</button>`).join("");
+}
+function selectStudent(i){current=students[i];document.querySelectorAll(".student").forEach((el,j)=>el.classList.toggle("selected",j===i));$("activeName").textContent="Оқушы: "+current;answers[current]=answers[current]||{};feedback[current]=feedback[current]||{};loadStudent();renderQuiz();}
+function renderQuiz(){
+ $("quiz").innerHTML=questions.map((q,i)=>`<div class="question"><p>${i+1}. ${q.q}</p>${q.a.map((a,j)=>`<button class="opt ${answers[current]?.[i]===j?'chosen':''}" onclick="answer(${i},${j})">${"АӘБВ"[j]}) ${a}</button>`).join("")}<div class="small" id="why${i}"></div></div>`).join("");
+ updateScore();
+}
+function answer(i,j){if(!current){alert("Алдымен білім ағашынан есіміңізді таңдаңыз.");return}answers[current][i]=j;renderQuiz();let q=questions[i];$("why"+i).textContent=(j===q.c?"Дұрыс! ":"Дұрыс жауап: "+q.a[q.c]+". ")+q.why;}
+function updateScore(){let s=current?questions.reduce((v,q,i)=>v+(answers[current]?.[i]===q.c?1:0),0):0;$("score").textContent=s;}
+function loadStudent(){let f=feedback[current]||{};$("understood").value=f.understood||"";$("learn").value=f.learn||"";$("comment").value=f.comment||"";}
+function saveFeedback(){if(!current){alert("Алдымен оқушыны таңдаңыз.");return}feedback[current]={understood:$("understood").value,learn:$("learn").value,comment:$("comment").value};renderResults();$("saved").textContent=current+" үшін кері байланыс сақталды.";}
+function renderResults(){let names=students.filter(n=>answers[n]||feedback[n]);$("resultRows").innerHTML=names.length?names.map((n,i)=>{let s=questions.reduce((v,q,k)=>v+(answers[n]?.[k]===q.c?1:0),0),f=feedback[n]||{};return `<tr><td>${i+1}</td><td>${n}</td><td>${s}/5</td><td>${escapeHtml(f.understood||"—")}</td><td>${escapeHtml(f.learn||"—")}</td><td>${escapeHtml(f.comment||"—")}</td></tr>`}).join(""):'<tr><td colspan="6">Әзірге жауап жоқ</td></tr>';}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function resetCurrent(){if(!current)return;delete answers[current];delete feedback[current];loadStudent();renderQuiz();renderResults();$("saved").textContent="Таңдалған оқушының жауабы тазартылды.";}
+function downloadResults(){let rows=[["Оқушы","Ұпай","Түсіндім","Түсінгім келеді","Пікір"]];students.forEach(n=>{if(answers[n]||feedback[n]){let s=questions.reduce((v,q,k)=>v+(answers[n]?.[k]===q.c?1:0),0),f=feedback[n]||{};rows.push([n,s+"/5",f.understood||"",f.learn||"",f.comment||""]);}});let csv="\\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(";")).join("\\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="bagalau_natizheleri.csv";a.click();URL.revokeObjectURL(a.href);}
+renderTree();
+</script></body></html>
